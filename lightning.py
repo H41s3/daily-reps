@@ -28,7 +28,7 @@ def strike_distance_km(seconds: float, temp_c: float = 20.0) -> float:
 
 
 def safety_message(seconds: float) -> str:
-    "Return advice based on flash-to-bang time."
+    """Return advice based on flash-to-bang time."""
     if seconds < DANGER_SECONDS:
         return "DANGER: strike is close. Get inside a building or hard-top car now."
     return (
@@ -42,7 +42,7 @@ def main() -> None:
     )
     parser.add_argument("seconds", type=float, help="seconds between flash and thunder")
     parser.add_argument(
-        "seconds",
+        "--temp",
         type=float,
         default=20.0,
         help="air temperature in Celsius (default: 20)",
